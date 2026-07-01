@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop these, KD 🎈</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap');
+
+  :root{
+    --sky-top: #2B2350;
+    --sky-mid: #5B4B8A;
+    --sky-bottom: #F5A8A0;
+    --cream: #FFF7F0;
+    --pink: #FF6F91;
+    --peach: #FFB25E;
+    --mint: #6EC5B8;
+    --lav: #9B8AE0;
+    --ink: #2B2350;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    min-height:100vh;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%);
+    font-family:'Quicksand', sans-serif;
+    color:var(--cream);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* twinkling stars in upper sky */
+  .stars{
+    position:fixed; top:0; left:0; width:100%; height:45%;
+    pointer-events:none; z-index:0;
+  }
+  .star{
+    position:absolute;
+    width:3px; height:3px;
+    background:#fff;
+    border-radius:50%;
+    opacity:0.7;
+    animation:twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{opacity:0.2;} 50%{opacity:0.9;} }
+
+  header{
+    text-align:center;
+    padding:38px 20px 10px;
+    position:relative;
+    z-index:2;
+  }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size:1.5rem;
+    color:var(--peach);
+    display:block;
+    transform:rotate(-2deg);
+  }
+
+  h1{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:2.2rem;
+    color:#fff;
+    margin:6px 0 8px;
+  }
+
+  h1 em{
+    font-style:normal;
+    color:var(--pink);
+  }
+
+  .sub{
+    font-size:1rem;
+    color:#EAE6FF;
+    opacity:0.85;
+    max-width:340px;
+    margin:0 auto;
+  }
+
+  .progress{
+    text-align:center;
+    margin-top:14px;
+    font-family:'Baloo 2', sans-serif;
+    font-size:0.95rem;
+    color:var(--peach);
+    position:relative;
+    z-index:2;
+  }
+
+  #field{
+    position:relative;
+    width:100%;
+    height:58vh;
+    min-height:380px;
+    margin-top:10px;
+    z-index:2;
+  }
+
+  .balloon{
+    position:absolute;
+    width:64px;
+    height:78px;
+    border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: inset -8px -10px 16px rgba(0,0,0,0.15), inset 8px 8px 14px rgba(255,255,255,0.25);
+    animation: float 4.5s ease-in-out infinite;
+    transition: transform 0.15s ease;
+  }
+  .balloon::after{
+    content:"";
+    position:absolute;
+    bottom:-14px;
+    width:2px;
+    height:16px;
+    background:rgba(255,255,255,0.4);
+  }
+  .balloon:hover{ transform:scale(1.06) rotate(-2deg); }
+  .balloon.popped{ animation:none; pointer-events:none; }
+
+  @keyframes float{
+    0%,100%{ transform:translateY(0) rotate(-3deg); }
+    50%{ transform:translateY(-16px) rotate(3deg); }
+  }
+
+  .note-icon{
+    font-size:1.4rem;
+    opacity:0.9;
+  }
+
+  #stage3{
+    display:none;
+    text-align:center;
+    padding:40px 24px 60px;
+    position:relative;
+    z-index:2;
+  }
+
+  .envelope{
+    max-width:400px;
+    margin:0 auto;
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:22px;
+    padding:34px 26px;
+    box-shadow:0 24px 60px rgba(0,0,0,0.35);
+    animation:cardIn 0.6s ease;
+  }
+
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(20px) scale(0.96); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .envelope .tag{
+    font-family:'Caveat', cursive;
+    font-size:1.5rem;
+    color:var(--pink);
+  }
+
+  .envelope h2{
+    font-family:'Baloo 2', sans-serif;
+    font-size:1.7rem;
+    margin:6px 0 14px;
+    color:var(--ink);
+  }
+
+  .envelope p{
+    font-size:1.05rem;
+    line-height:1.55;
+    color:#4A3F63;
+  }
+
+  .envelope .sign{
+    margin-top:18px;
+    font-family:'Caveat', cursive;
+    font-size:1.4rem;
+    color:var(--pink);
+  }
+
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:36px;
+    transform:translateX(-50%) translateY(20px);
+    background:#fff;
+    color:var(--ink);
+    padding:16px 22px;
+    border-radius:16px;
+    max-width:320px;
+    text-align:center;
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    box-shadow:0 14px 34px rgba(0,0,0,0.3);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s ease, transform 0.25s ease;
+    z-index:10;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  .confetti-piece{
+    position:fixed;
+    width:8px; height:14px;
+    top:0;
+    pointer-events:none;
+    z-index:9;
+    animation: fall 1.1s ease-in forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(100vh) rotate(360deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+  <span class="eyebrow">wake up, sleepyhead 🌆</span>
+  <h1>hi <em>KD</em> — pop these</h1>
+  <p class="sub">Your porukki hid something under each balloon. Tap them all before you scroll off to be productive.</p>
+  <div class="progress" id="progress">0 / 8 popped</div>
+</header>
+
+<div id="field"></div>
+
+<section id="stage3">
+  <div class="envelope">
+    <span class="tag">one more thing —</span>
+    <h2>for real though</h2>
+    <p>You just spent your nap-recovery minutes popping balloons for me, and honestly? That's the most "us" thing ever. Being away from you is the worst part of my day, every day — but knowing you smiled just now makes it feel a little smaller.</p>
+    <p style="margin-top:12px;">Go stretch, drink some water, and text me when you're up for real. Miss you loads.</p>
+    <div class="sign">— your favorite porukki 🎈</div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const messages = [
+  { icon:"🎈", text:"You survived a whole nap without me texting you every 5 minutes. Growth." },
+  { icon:"😂", text:"I tried to think of a cool opening line for this and landed on... balloons. Sorry." },
+  { icon:"💌", text:"Somewhere in another timezone, someone is smiling because you exist. That's me, by the way." },
+  { icon:"🥴", text:"Fair warning: I've rehearsed this whole thing more than I'd like to admit." },
+  { icon:"✨", text:"You're the best part of my day and I haven't even talked to you yet today." },
+  { icon:"🐣", text:"Nap hair? Still ranked top tier in my personal beauty charts. Send proof though — for research." },
+  { icon:"📞", text:"Call me when you're up. I have zero important updates, I just miss your voice." },
+  { icon:"❤️", text:"Okay real one: I'm really lucky you put up with me from this far away." }
+];
+
+const colors = ["#FF6F91", "#FFB25E", "#6EC5B8", "#9B8AE0", "#FF8FA3", "#FFD166"];
+
+const field = document.getElementById('field');
+const toast = document.getElementById('toast');
+const progressEl = document.getElementById('progress');
+let popped = 0;
+
+// scatter stars
+const starsWrap = document.getElementById('stars');
+for(let i=0;i<40;i++){
+  const s = document.createElement('div');
+  s.className='star';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+  s.style.animationDelay = (Math.random()*2)+'s';
+  starsWrap.appendChild(s);
+}
+
+// place balloons in non-overlapping-ish grid with jitter
+const cols = 4;
+const rows = 2;
+const fieldW = field.clientWidth || window.innerWidth;
+const fieldH = field.clientHeight;
+const cellW = fieldW / cols;
+const cellH = fieldH / rows;
+
+messages.forEach((m, i) => {
+  const b = document.createElement('div');
+  b.className = 'balloon';
+  b.style.background = `radial-gradient(circle at 35% 30%, ${colors[i % colors.length]}, ${colors[(i+2) % colors.length]})`;
+  const col = i % cols;
+  const row = Math.floor(i / cols);
+  const jitterX = (Math.random()-0.5) * (cellW*0.3);
+  const jitterY = (Math.random()-0.5) * (cellH*0.3);
+  b.style.left = (col*cellW + cellW*0.3 + jitterX) + 'px';
+  b.style.top = (row*cellH + cellH*0.2 + jitterY) + 'px';
+  b.style.animationDelay = (Math.random()*2)+'s';
+  b.innerHTML = `<span class="note-icon">🎈</span>`;
+  b.dataset.index = i;
+  b.addEventListener('click', () => popBalloon(b, m));
+  field.appendChild(b);
+});
+
+function popBalloon(el, msg){
+  if(el.classList.contains('popped')) return;
+  el.classList.add('popped');
+  burstConfetti(el);
+  showToast(msg.icon + "  " + msg.text);
+  el.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+  el.style.transform = 'scale(0)';
+  el.style.opacity = '0';
+  popped++;
+  progressEl.textContent = popped + " / " + messages.length + " popped";
+  if(popped === messages.length){
+    setTimeout(() => {
+      document.getElementById('stage3').style.display = 'block';
+      document.getElementById('stage3').scrollIntoView({behavior:'smooth'});
+    }, 700);
+  }
+}
+
+function showToast(text){
+  toast.textContent = text;
+  toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove('show'), 4500);
+}
+
+function burstConfetti(el){
+  const rect = el.getBoundingClientRect();
+  const cCount = 14;
+  for(let i=0;i<cCount;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*40) + 'px';
+    p.style.top = (rect.top + rect.height/2) + 'px';
+    p.style.animationDuration = (0.8 + Math.random()*0.6) + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1500);
+  }
+}
+</script>
+
+</body>
+</html>
